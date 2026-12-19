@@ -57,6 +57,7 @@ section{padding:52px 0 8px}
 .accent-gold:hover{border-color:var(--gold)}
 .accent-orange:hover{border-color:var(--orange)}
 .accent-red:hover{border-color:var(--red)}
+.accent-teal:hover{border-color:var(--teal)}
 .card-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 .card h3{margin:0;font-size:1.3rem;letter-spacing:-.015em}
 .card p{margin:0;color:var(--muted);flex:1}
@@ -66,7 +67,7 @@ section{padding:52px 0 8px}
 .go{margin-top:20px;font-weight:700;font-size:.98rem}
 .accent-amber .go{color:var(--amber)} .accent-blue .go{color:var(--blue)}
 .accent-green .go{color:var(--green)} .accent-gold .go{color:var(--gold)}
-.accent-orange .go{color:var(--orange)} .accent-red .go{color:var(--red)}
+.accent-orange .go{color:var(--orange)} .accent-red .go{color:var(--red)} .accent-teal .go{color:var(--teal)}
 .go span{display:inline-block;transition:transform .18s ease}
 .card:hover .go span{transform:translateX(4px)}
 
@@ -115,3 +116,11 @@ footer .fine{margin-top:10px;font-size:.9rem}
   .card,.go span{transition:none}
   html{scroll-behavior:auto}
 }
+
+.glyph-code{background:
+  linear-gradient(var(--teal),var(--teal)) 7px 8px/3px 24px no-repeat,
+  linear-gradient(var(--text),var(--text)) 12px 8px/2px 24px no-repeat,
+  linear-gradient(var(--teal),var(--teal)) 16px 8px/5px 24px no-repeat,
+  linear-gradient(var(--text),var(--text)) 23px 8px/2px 24px no-repeat,
+  linear-gradient(var(--teal),var(--teal)) 27px 8px/4px 24px no-repeat,
+  var(--panel2)}

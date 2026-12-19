@@ -9,6 +9,7 @@ Front door for everything under 718labs. Name chosen by Akito Dec 19, 2026: gene
 - Static page linking sibling sites with relative paths:
   - Interview Prep: DP Grid, Algo Grid, Design Grid, Behavioral Grid, Regex Grid, Kana Grid.
   - Data & Stories: The Legislated Majority, Willets Point Digest, Draw Night.
+  - Tools (added Dec 19, 2026, after Data & Stories — utilities are a distinct category from prep and stories, and the section is built to grow): Scansmith (QR/barcode generator; tagline "Every code, generated in your browser. Nothing uploaded.").
 - Dark theme matching the Grid family (near-black, amber/blue/green accents), phone-first responsive, `prefers-reduced-motion` respected, reveal-on-scroll only JS.
 - Keep cards/counts current when sites change materially (e.g. Algo Grid module count).
 
@@ -26,4 +27,4 @@ Front door for everything under 718labs. Name chosen by Akito Dec 19, 2026: gene
 None; it is a directory. No tracking.
 
 ## Open / next
-- Add Scansmith card once that repo/site exists.
+- Add cards here as new 718labs sites ship; keep counts current (Algo Grid card updated to 55 modules Dec 19, 2026).

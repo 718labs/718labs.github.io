@@ -1,0 +1,29 @@
+# 718labs — landing page SPEC
+
+Live: https://718labs.github.io/ (repo `718labs/718labs.github.io`, local source `~/workspace/718labs-home/`)
+
+## Purpose / audience
+Front door for everything under 718labs. Name chosen by Akito Dec 19, 2026: generic, short, explicitly not his company. No personal identifiers or company names anywhere on the page. All Queens references removed at Akito's order. Never call Willets Point the last stop on the 7 train — the terminus is Flushing.
+
+## Feature set (as built)
+- Static page linking sibling sites with relative paths:
+  - Interview Prep: DP Grid, Algo Grid, Design Grid, Behavioral Grid, Regex Grid, Kana Grid.
+  - Data & Stories: The Legislated Majority, Willets Point Digest, Draw Night.
+- Dark theme matching the Grid family (near-black, amber/blue/green accents), phone-first responsive, `prefers-reduced-motion` respected, reveal-on-scroll only JS.
+- Keep cards/counts current when sites change materially (e.g. Algo Grid module count).
+
+## Design / UX rules (718labs family)
+- Responsive, modern, clean design; phone-first.
+- Dark Grid family look where applicable; PNG favicon/apple-touch-icon (Safari ignores SVG-only favicons).
+- No horizontal scrolling for code/content on a 360px phone; short code lines (<=41 chars) where code is shown.
+- Content voice: plain, specific, no AI tells. Banned: "wearing a costume", "wearing [x]'s clothes", "in disguise" and that cute-metaphor family; verbal tics ("here's the thing", "the whole ___", "sit with that"); em-dash overuse; antithesis as a default move.
+
+## Tech constraints
+- Static site, vanilla JS, no build step, zero external requests.
+- Deploy: GitHub Pages from `main` root under 718labs; relative paths only.
+
+## Monetization stance
+None; it is a directory. No tracking.
+
+## Open / next
+- Add Scansmith card once that repo/site exists.

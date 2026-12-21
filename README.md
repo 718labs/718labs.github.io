@@ -9,7 +9,7 @@ only), `favicon.svg`. Zero external requests, no tracking.
 Links are relative to sibling project sites:
 
 - Interview prep: `dp-grid/`, `algo-grid/`, `design-grid/`
-- Data & stories: `legislated-majority/`, `willets-point-digest/`, `draw-night/`
+- Data & stories: `willets-point-digest/`, `draw-night/`
 
 Dark theme matching the Grid family (near-black, amber/blue/green accents),
 phone-first responsive, `prefers-reduced-motion` respected.

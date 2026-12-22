@@ -124,3 +124,18 @@ footer .fine{margin-top:10px;font-size:.9rem}
   linear-gradient(var(--text),var(--text)) 23px 8px/2px 24px no-repeat,
   linear-gradient(var(--teal),var(--teal)) 27px 8px/4px 24px no-repeat,
   var(--panel2)}
+
+.glyph-dice{background:
+  radial-gradient(circle at 13px 13px,var(--green) 0 3px,transparent 3.5px),
+  radial-gradient(circle at 27px 13px,var(--amber) 0 3px,transparent 3.5px),
+  radial-gradient(circle at 20px 20px,var(--text) 0 3px,transparent 3.5px),
+  radial-gradient(circle at 13px 27px,var(--amber) 0 3px,transparent 3.5px),
+  radial-gradient(circle at 27px 27px,var(--green) 0 3px,transparent 3.5px),
+  var(--panel2)}
+.glyph-letters{background:
+  linear-gradient(var(--green),var(--green)) 6px 8px/8px 10px no-repeat,
+  linear-gradient(var(--text),var(--text)) 16px 8px/8px 10px no-repeat,
+  linear-gradient(var(--amber),var(--amber)) 26px 8px/8px 10px no-repeat,
+  linear-gradient(var(--text),var(--text)) 11px 22px/8px 10px no-repeat,
+  linear-gradient(var(--green),var(--green)) 21px 22px/8px 10px no-repeat,
+  var(--panel2)}

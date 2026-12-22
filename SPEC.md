@@ -10,6 +10,7 @@ Front door for everything under 718labs. Name chosen by Akito Dec 19, 2026: gene
   - Interview Prep: DP Grid, Algo Grid, Design Grid, Behavioral Grid, Regex Grid, Kana Grid.
   - Data & Stories: Willets Point Digest, Draw Night. (The Legislated Majority card removed from landing Dec 21, 2026 at Akito's request; site itself unchanged and still live at its URL.)
   - Tools (added Dec 19, 2026, after Data & Stories — utilities are a distinct category from prep and stories, and the section is built to grow): Scansmith (QR/barcode generator; tagline "Every code, generated in your browser. Nothing uploaded.").
+  - Games (added Dec 21, 2026, after Tools): Five Dice and Five Letters. Both support Solo Run and 2–6 player Local Pass & Play with local Top 10 high scores.
 - Dark theme matching the Grid family (near-black, amber/blue/green accents), phone-first responsive, `prefers-reduced-motion` respected, reveal-on-scroll only JS.
 - Keep cards/counts current when sites change materially (e.g. Algo Grid module count).
 

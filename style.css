@@ -151,3 +151,17 @@ footer .fine{margin-top:10px;font-size:.9rem}
   linear-gradient(var(--text),var(--text)) 11px 22px/8px 10px no-repeat,
   linear-gradient(var(--green),var(--green)) 21px 22px/8px 10px no-repeat,
   var(--panel2)}
+
+.glyph-mine{background:
+  radial-gradient(circle at 20px 20px,var(--red) 0 4px,transparent 4.5px),
+  linear-gradient(var(--text),var(--text)) 19px 7px/2px 26px no-repeat,
+  linear-gradient(var(--text),var(--text)) 7px 19px/26px 2px no-repeat,
+  linear-gradient(45deg,transparent 49%,var(--text) 49%,var(--text) 51%,transparent 51%) 11px 11px/18px 18px no-repeat,
+  linear-gradient(-45deg,transparent 49%,var(--text) 49%,var(--text) 51%,transparent 51%) 11px 11px/18px 18px no-repeat,
+  var(--panel2)}
+.glyph-pegs{background:
+  radial-gradient(circle at 12px 12px,var(--red) 0 4px,transparent 4.5px),
+  radial-gradient(circle at 28px 12px,var(--amber) 0 4px,transparent 4.5px),
+  radial-gradient(circle at 12px 28px,var(--teal) 0 4px,transparent 4.5px),
+  radial-gradient(circle at 28px 28px,var(--blue) 0 4px,transparent 4.5px),
+  var(--panel2)}

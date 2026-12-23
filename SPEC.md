@@ -23,7 +23,7 @@ Front door for everything under 718labs. Name chosen by Akito Dec 19, 2026: gene
 ## Tech constraints
 - Static site, vanilla JS, no build step, zero external requests.
 - Deploy: GitHub Pages from `main` root under 718labs; relative paths only.
-- Asset cache-busting: `index.html` loads `style.css` and `app.js` with a shared `?v=YYYYMMDD-<short-sha>` query (currently `?v=20261223-87420d3`). **Bump that version in `index.html` whenever `style.css` or `app.js` changes**, so browsers never serve stale CSS/JS.
+- Asset cache-busting: `index.html` loads `style.css` and `app.js` with a shared `?v=YYYYMMDD-<short-sha>` query (currently `?v=20261223-5a45f75`). **Bump that version in `index.html` whenever `style.css` or `app.js` changes**, so browsers never serve stale CSS/JS.
 
 ## Monetization stance
 None; it is a directory. No tracking.

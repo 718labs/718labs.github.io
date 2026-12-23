@@ -165,3 +165,16 @@ footer .fine{margin-top:10px;font-size:.9rem}
   radial-gradient(circle at 12px 28px,var(--teal) 0 4px,transparent 4.5px),
   radial-gradient(circle at 28px 28px,var(--blue) 0 4px,transparent 4.5px),
   var(--panel2)}
+.glyph-mahjong{background:
+  linear-gradient(var(--text),var(--text)) 9px 7px/10px 24px no-repeat,
+  linear-gradient(var(--gold),var(--gold)) 11px 9px/6px 20px no-repeat,
+  linear-gradient(var(--text),var(--text)) 21px 7px/10px 24px no-repeat,
+  linear-gradient(var(--green),var(--green)) 23px 9px/6px 20px no-repeat,
+  var(--panel2)}
+.glyph-reversi{background:
+  radial-gradient(circle at 13px 13px,var(--text) 0 5px,transparent 5.5px),
+  radial-gradient(circle at 27px 13px,var(--panel2) 0 5px,var(--text) 5.5px 6.5px,transparent 7px),
+  radial-gradient(circle at 13px 27px,var(--panel2) 0 5px,var(--text) 5.5px 6.5px,transparent 7px),
+  radial-gradient(circle at 27px 27px,var(--text) 0 5px,transparent 5.5px),
+  linear-gradient(var(--green),var(--green)) 6px 6px/28px 28px no-repeat,
+  var(--panel2)}

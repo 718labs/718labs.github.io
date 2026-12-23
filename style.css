@@ -136,6 +136,14 @@ footer .fine{margin-top:10px;font-size:.9rem}
   radial-gradient(circle at 13px 27px,var(--amber) 0 3px,transparent 3.5px),
   radial-gradient(circle at 27px 27px,var(--green) 0 3px,transparent 3.5px),
   var(--panel2)}
+.glyph-sudoku{background:
+  linear-gradient(var(--blue),var(--blue)) 19px 6px/2px 28px no-repeat,
+  linear-gradient(var(--blue),var(--blue)) 6px 19px/28px 2px no-repeat,
+  linear-gradient(var(--text),var(--text)) 10px 10px/5px 5px no-repeat,
+  linear-gradient(var(--amber),var(--amber)) 25px 10px/5px 5px no-repeat,
+  linear-gradient(var(--amber),var(--amber)) 10px 25px/5px 5px no-repeat,
+  linear-gradient(var(--text),var(--text)) 25px 25px/5px 5px no-repeat,
+  var(--panel2)}
 .glyph-letters{background:
   linear-gradient(var(--green),var(--green)) 6px 8px/8px 10px no-repeat,
   linear-gradient(var(--text),var(--text)) 16px 8px/8px 10px no-repeat,

@@ -102,6 +102,10 @@ section{padding:52px 0 8px}
   background:var(--orange);left:16px;top:16px}
 .glyph-balls::before{content:"";position:absolute;width:15px;height:15px;border-radius:50%;
   background:#e6edf3;left:6px;top:12px;box-shadow:17px 0 0 var(--red)}
+.glyph-cards::before{content:"";position:absolute;width:15px;height:21px;border-radius:3px;
+  border:2px solid var(--teal);background:var(--panel2);left:8px;top:9px;transform:rotate(-8deg)}
+.glyph-cards::after{content:"";position:absolute;width:15px;height:21px;border-radius:3px;
+  border:2px solid #e6edf3;background:var(--panel2);left:17px;top:9px;transform:rotate(8deg)}
 
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--border);margin-top:64px;padding:34px 0 44px}

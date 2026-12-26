@@ -205,3 +205,5 @@ footer .fine{margin-top:10px;font-size:.9rem}
 .glyph-bento{background:linear-gradient(var(--red),var(--red)) 6px 8px/28px 24px no-repeat,linear-gradient(var(--panel2),var(--panel2)) 8px 10px/11px 9px no-repeat,radial-gradient(circle at 26px 14px,var(--amber) 0 4px,transparent 4.5px),radial-gradient(circle at 14px 25px,var(--green) 0 4px,transparent 4.5px),linear-gradient(var(--panel2),var(--panel2)) 21px 21px/11px 9px no-repeat,var(--panel2)}
 
 .glyph-bell{background:radial-gradient(circle at 20px 10px,var(--amber) 0 3px,transparent 3.5px),linear-gradient(var(--amber),var(--amber)) 13px 14px/14px 13px no-repeat,radial-gradient(circle at 20px 30px,var(--text) 0 3px,transparent 3.5px),var(--panel2)}
+
+.glyph-worldfall{background:radial-gradient(circle at 13px 13px,#e11d48 0 7px,transparent 7.5px),radial-gradient(circle at 28px 12px,#2563eb 0 7px,transparent 7.5px),radial-gradient(circle at 13px 28px,#16a34a 0 7px,transparent 7.5px),radial-gradient(circle at 28px 28px,var(--amber) 0 7px,transparent 7.5px),var(--panel2)}

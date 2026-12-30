@@ -1,604 +1,962 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>718labs — small tools, games, charts, and stories</title>
-<meta name="description" content="718labs builds small interactive tools, games, data stories, and a baseball blog. Interview-prep visualizers, Five Dice, Five Letters, a lottery picker, a Mets blog, and a QR and barcode generator.">
+<title>718labs: free games and small tools</title>
+<meta name="description" content="34 free games you can play in your browser or keep on your phone, plus interview-prep visualizers, a Mets blog, a data story and small tools. No ads, no accounts, no tracking.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="preload" href="fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261229-r1">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="style.css?v=20261224-nb01">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAD4UlEQVR4nO2WO2wcVRSGv3Pv3d1Z7+xmN17HxhEFSaTESRFHAioUIIqgoUmBohRUSCAiGqAMDQ8BHSU1CGQEQpFS8RIKSAgkIuIicYJCnkqkEOx4115nHzP3HorZdezICHem8G1Gd+bMf/5z5j//XCnXRpUNXGYjk28S2CSwSeB/QcCt3FgjawYpSgj9jQgia/NWDaB9XzPC2mig4b73uT4mqtBc8qiCAMr9qzUQFw0Bg/qEtHsve4kBUAZgC0MYm0MJhLZflWhVoUW7DO5EIPWKIDzzeBkj4MOgbsg7Q2Mx5deZDpG5Rz6us23fk4Q0oKqICIhgrDB/ZZpuaxbRAvGeMi52BK+gfb5G0KAsnmtmtK1kHVAPH742zktH69BTiG1WnFfoBBTh5feu8cn3Qzz9+pds3XOAkIArQkjBd8EWYPbiND+/f4TawSF2vLEXDQFxBhtZfMejvYApWm6fvMX1j/4ECy5JlXrNcfRwlV4rMNdMOf3tPNYI1bJl/66I0dEixw7lOXV5kvrEAdpNT9pdYv733yjWxqls303S9oxMTFJ95FGqB28gxuDbKcntDoszC5QnKuSHC6SLCcNPjXBr6jppM8mmQBVa7YC1QjdRLlzvcvLHJi+8dQNVUIFWW9GQ4LsBmxfac1c4/8Wb/HHqA1xkQCDtBTQkhLaCgbSVcumdGRbONrj07gxpK0FyhtBOl+WzLGdrwHulXrW8feJhdm7P8/yhKmNjeSQJWJOJTYwh7aaM7J1k57OvZsrvo2XTIRlqABtZ8iMFQuLJjxQwRZt91hXTtmqeVDPRXZte4tNv5nnlyDBJO/QV9OAsge/eA1XEPfC8fy+Z79G726O0q0wy1yO528tiVwzHMoEQIAQlXzR8dbrJwcmYfbuLLLUDKvR9QFEfcJHjzvkz3PxlioWb57j89ce4yKG+3w0FDWAKhnw1R+viArlaDhNZuN8wYIUPxEMGEWFxwXPscJUXn9tKa8GDKCJQKgpicrjI0GumlLZN8NjxzxBjEWPxXU9hi0NMLmt1UGzZsevEXrp/dSiMRiBCSAOm6Bi4lMk5YXY+5fPvGkQVQykSxsfyVCuWODJU46yyqR96NK6e4e8LZylUHNGWEuXxh4jHtjFUH6ZQccxemKZx9QyNnxbRELCRxRQMpZ0xpmAxTnDlHHOn75A2EsQJUtk6qgMjemJ/CWOy9g0YWiMrjKhDPq5T2zFJSMNyDArGmdVGtDvGxQ71/X73daS62oikXBvVgRW32mFdVuzXY8WdsC4rlpWn4g37GQ2W/xfGD2RB1f93XFDWgbbx54FNApsENglsOIF/AHjk0gRqtaGAAAAAAElFTkSuQmCC">
 <link rel="apple-touch-icon" type="image/png" href="data:image/png;base64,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">
 </head>
 <body>
+<a class="skip" href="#games">Skip to games</a>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="brand reveal">
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="718labs, back to top">
       <span class="mark" aria-hidden="true"><span>7</span><span>1</span><span>8</span></span>
-      <h1>718<span class="labs">labs</span></h1>
-    </div>
-    <p class="tagline reveal">Small tools, games, charts, and stories.</p>
-    <p class="sub reveal">Interactive visualizers for interview prep, two pass-and-play games,
-      a lottery picker that checks itself, a Mets blog, and a code generator. Everything runs in your browser.
-      Nothing tracks you.</p>
+      <span class="word">718<span>labs</span></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#games">Games</a>
+      <a href="#install">Install</a>
+      <a href="#learn">Learn</a>
+      <a href="#read">Read</a>
+      <a href="#tools">Tools</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch to dark mode"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
   </div>
 </header>
 
-<main class="wrap">
-
-  <section aria-labelledby="prep-heading">
-    <div class="section-head reveal">
-      <h2 id="prep-heading">Interview Prep</h2>
-      <p>Visualizers that teach by stepping, not by telling. Every module has a full
-        problem statement, a plain-language explanation at each step, and code that highlights
-        in sync as it runs.</p>
-    </div>
-
-    <div class="grid">
-      <a class="card accent-amber reveal" href="dp-grid/">
-        <div class="card-top">
-          <span class="glyph glyph-grid" aria-hidden="true"></span>
-          <h3>DP Grid</h3>
-        </div>
-        <p>Twelve dynamic-programming problems — knapsack, edit distance, coin change and more —
-          filled in one cell at a time, each cell explaining its own arithmetic.</p>
-        <ul class="tags">
-          <li>12 problems</li><li>Step fwd / back</li><li>Backtracking</li><li>Code sync</li>
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <h1>Free games you can keep on your phone.</h1>
+        <p class="lede">718labs is where new ideas get built and tried out. Right now that means 34 games, plus a few tools, guides and stories. Play any of them in your browser, or add a game to your home screen and play it as often as you like.</p>
+        <ul class="promise">
+          <li>No ads</li><li>No account</li><li>No tracking</li><li>Works offline once installed</li>
         </ul>
-        <span class="go">Open DP Grid <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-blue reveal" href="algo-grid/">
-        <div class="card-top">
-          <span class="glyph glyph-tree" aria-hidden="true"></span>
-          <h3>Algo Grid</h3>
+        <div class="cta">
+          <a class="btn" href="#games">Play a game</a>
+          <a class="textlink" href="#install">How to install on your phone</a>
         </div>
-        <p>Fifty-six modules across trees, graphs, arrays, lists, heaps, hashing, strings, and
-          sorting — each group with a Learn module, recognition patterns, and stepped code.</p>
-        <ul class="tags">
-          <li>56 modules</li><li>Trees &amp; graphs</li><li>Heaps</li><li>Call stack view</li>
-        </ul>
-        <span class="go">Open Algo Grid <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-green reveal" href="design-grid/">
-        <div class="card-top">
-          <span class="glyph glyph-boxes" aria-hidden="true"></span>
-          <h3>Design Grid</h3>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen">
+          <img src="ninth-bell/icon-192.png" alt="" width="64" height="64"><img src="pocket-kingdom/icon-192.png" alt="" width="64" height="64"><img src="bento-box/icon-192.png" alt="" width="64" height="64"><img src="worldfall/icon-192.png" alt="" width="64" height="64"><img src="orbit-drop/icon-192.png" alt="" width="64" height="64"><img src="signal-hunt/icon-192.png" alt="" width="64" height="64"><img src="sudoku/icon-192.png" alt="" width="64" height="64"><img src="chess/icon-192.png" alt="" width="64" height="64"><img src="solitaire/icon-192.png" alt="" width="64" height="64"><img src="mahjong-solitaire/icon-192.png" alt="" width="64" height="64"><img src="backgammon/icon-192.png" alt="" width="64" height="64"><img src="nonogram/icon-192.png" alt="" width="64" height="64"><img src="minesweeper/icon-192.png" alt="" width="64" height="64"><img src="codebreaker/icon-192.png" alt="" width="64" height="64"><img src="chinese-checkers/icon-192.png" alt="" width="64" height="64">
         </div>
-        <p>Twelve system-design simulators you can poke: an LRU cache, a consistent-hashing ring,
-          rate limiters, a load balancer you can kill a server under, capacity math shown line by line.</p>
-        <ul class="tags">
-          <li>12 simulators</li><li>LRU cache</li><li>Consistent hashing</li><li>Rate limiters</li>
-        </ul>
-        <span class="go">Open Design Grid <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="card accent-green reveal" href="behavioral-grid/">
-        <div class="card-top">
-          <span class="glyph glyph-boxes" aria-hidden="true"></span>
-          <h3>Behavioral Grid</h3>
-        </div>
-        <p>A behavioral-interview workshop: story inventory with coverage gaps, a STAR builder
-          that flags thin answers, timed practice with follow-ups, and company lenses.</p>
-        <ul class="tags">
-          <li>STAR builder</li><li>40 questions</li><li>Amazon LPs</li><li>Local only</li>
-        </ul>
-        <span class="go">Open Behavioral Grid <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="card accent-amber reveal" href="regex-grid/">
-        <div class="card-top">
-          <span class="glyph glyph-grid" aria-hidden="true"></span>
-          <h3>Regex Grid</h3>
-        </div>
-        <p>A regex tester that explains your pattern in plain English, token by token — plus a
-          backtracking animation that shows the engine think, and explode.</p>
-        <ul class="tags">
-          <li>Plain-English breakdown</li><li>Backtracking</li><li>Cheat sheet</li>
-        </ul>
-        <span class="go">Open Regex Grid <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="card accent-red reveal" href="kana-grid/">
-        <div class="card-top">
-          <span class="glyph glyph-grid" aria-hidden="true"></span>
-          <h3>Kana Grid</h3>
-        </div>
-        <p>Learn to read Japanese: hiragana, katakana, all 2,136 jōyō kanji and 8,000 words,
-          with spaced repetition aimed at magazines and newspapers.</p>
-        <ul class="tags">
-          <li>2,136 kanji</li><li>SRS</li><li>Offline</li>
-        </ul>
-        <span class="go">Open Kana Grid <span aria-hidden="true">→</span></span>
-      </a>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="stories-heading">
-    <div class="section-head reveal">
-      <h2 id="stories-heading">Data &amp; Stories</h2>
-      <p>A blog about a baseball team that breaks your heart on schedule, and a small tool
-        for the nights the jackpot gets silly.</p>
-    </div>
+  <section class="games" id="games" aria-labelledby="games-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="games-h">Games</h2>
+        <p>34 games, all free. Tap one to play.</p>
+      </div>
 
-    <div class="grid">
-
-      <a class="card accent-orange reveal" href="willets-point-digest/">
-        <div class="card-top">
-          <span class="glyph glyph-diamond" aria-hidden="true"></span>
-          <h3>Willets Point Digest</h3>
+      <div class="finder" role="search">
+        <label class="search">
+          <span class="sr">Find a game</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="Find a game" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="chips" role="group" aria-label="Filter games">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="d" aria-pressed="false">Daily</button>
+          <button type="button" class="chip" data-filter="m" aria-pressed="false">2+ players</button>
+          <button type="button" class="chip" data-filter="s" aria-pressed="false">Solo</button>
         </div>
-        <p>A Mets blog: news, stories, and analysis from Willets Point.
-          Roster math, lockout coverage, franchise history, and a glossary for the numbers.</p>
-        <ul class="tags">
-          <li>News</li><li>Stories</li><li>Analysis</li><li>RSS</li>
-        </ul>
-        <span class="go">Read the Digest <span aria-hidden="true">→</span></span>
-      </a>
+        <p class="count" id="count" aria-live="polite">Showing all 34 games</p>
+      </div>
 
-      <a class="card accent-red reveal" href="draw-night/">
-        <div class="card-top">
-          <span class="glyph glyph-balls" aria-hidden="true"></span>
-          <h3>Draw Night</h3>
+      <section class="group group-originals" id="originals" aria-labelledby="originals-h">
+        <div class="group-head">
+          <h3 id="originals-h">Only at 718labs</h3>
+          <p>Original games designed here. You won’t find these anywhere else.</p>
         </div>
-        <p>A Powerball and Mega Millions picker: quick picks or your own numbers, unlimited saved
-          combos, and every pick auto-checked against the latest draw with prize tiers called out.</p>
-        <ul class="tags">
-          <li>Quick pick</li><li>Saved combos</li><li>Auto-check</li><li>Draw history</li>
+        <ul class="features">
+<li class="game feature" data-flags="s" data-search="the ninth bell a thief text adventure in a tidal island castle. nine treasures, one night, no dead ends and hints when you need them. solo story">
+  <a href="https://718labs.github.io/ninth-bell/" target="_blank" rel="noopener">
+    <img class="icon" src="ninth-bell/icon-192.png" alt="" width="72" height="72" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">The Ninth Bell</span>
+      <span class="desc">A thief text adventure in a tidal island castle. Nine treasures, one night, no dead ends and hints when you need them.</span>
+      <ul class="tags"><li class="t-solo">Solo</li><li class="t-solo">Story</li></ul>
+      
+    </span>
+  </a>
+</li><li class="game feature" data-flags="dsm" data-search="pocket kingdom draft tiles and build a tiny kingdom on a 5×5 board. every empty square shows its score before you place. daily solo 2–4 players">
+  <a href="https://718labs.github.io/pocket-kingdom/" target="_blank" rel="noopener">
+    <img class="icon" src="pocket-kingdom/icon-192.png" alt="" width="72" height="72" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Pocket Kingdom</span>
+      <span class="desc">Draft tiles and build a tiny kingdom on a 5×5 board. Every empty square shows its score before you place.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li><li class="t-multi">2–4 players</li></ul>
+      
+    </span>
+  </a>
+</li><li class="game feature" data-flags="dsm" data-search="bento box pack a lunchbox from drafted food tiles. salmon loves rice, fruit wants distance from meat. daily solo 2–4 players">
+  <a href="https://718labs.github.io/bento-box/" target="_blank" rel="noopener">
+    <img class="icon" src="bento-box/icon-192.png" alt="" width="72" height="72" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Bento Box</span>
+      <span class="desc">Pack a lunchbox from drafted food tiles. Salmon loves rice, fruit wants distance from meat.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li><li class="t-multi">2–4 players</li></ul>
+      
+    </span>
+  </a>
+</li><li class="game feature" data-flags="m" data-search="worldfall territory conquest for up to six players on one phone. dice battles, continent bonuses and two maps. 2–6 players">
+  <a href="https://718labs.github.io/worldfall/" target="_blank" rel="noopener">
+    <img class="icon" src="worldfall/icon-192.png" alt="" width="72" height="72" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Worldfall</span>
+      <span class="desc">Territory conquest for up to six players on one phone. Dice battles, continent bonuses and two maps.</span>
+      <ul class="tags"><li class="t-multi">2–6 players</li></ul>
+      
+    </span>
+  </a>
+</li><li class="game feature" data-flags="ds" data-search="orbit drop slingshot satellites around a planet in 60-second runs. near-misses score big; crashes end the run. daily solo">
+  <a href="https://718labs.github.io/orbit-drop/" target="_blank" rel="noopener">
+    <img class="icon" src="orbit-drop/icon-192.png" alt="" width="72" height="72" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Orbit Drop</span>
+      <span class="desc">Slingshot satellites around a planet in 60-second runs. Near-misses score big; crashes end the run.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li></ul>
+      
+    </span>
+  </a>
+</li><li class="game feature" data-flags="ds" data-search="signal hunt one hidden signal on a 7×7 grid and six probes to find it. each probe tells you how warm you are. daily solo">
+  <a href="https://718labs.github.io/signal-hunt/" target="_blank" rel="noopener">
+    <img class="icon" src="signal-hunt/icon-192.png" alt="" width="72" height="72" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Signal Hunt</span>
+      <span class="desc">One hidden signal on a 7×7 grid and six probes to find it. Each probe tells you how warm you are.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li></ul>
+      
+    </span>
+  </a>
+</li><li class="game feature feature-desktop" data-flags="s" data-search="hell creek explore a river valley 68 million years ago and keep a naturalist’s field journal. no combat; discovery is the game. solo computer or tablet">
+  <a href="https://718labs.github.io/hell-creek/" target="_blank" rel="noopener">
+    <img class="icon" src="hell-creek/icon-192.png" alt="" width="72" height="72" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Hell Creek</span>
+      <span class="desc">Explore a river valley 68 million years ago and keep a naturalist’s field journal. No combat; discovery is the game.</span>
+      <ul class="tags"><li class="t-solo">Solo</li><li class="t-warn">Computer or tablet</li></ul>
+      <p class="device-note">It uses 3D graphics that most phones can’t run smoothly. Try it on a computer or tablet.</p>
+    </span>
+  </a>
+</li>
         </ul>
-        <span class="go">Pick your numbers <span aria-hidden="true">→</span></span>
-      </a>
-    </div>
-  </section>
+      </section>
 
-  <section aria-labelledby="tools-heading">
-    <div class="section-head reveal">
-      <h2 id="tools-heading">Tools</h2>
-      <p>Utilities for everyday jobs. No accounts, no uploads — the work happens
-        on your device.</p>
-    </div>
+    <section class="group" id="daily" aria-labelledby="daily-h">
+      <div class="group-head">
+        <h3 id="daily-h">A new puzzle every day</h3>
+        <p>Everyone gets the same puzzle each day. Keep your streak going, or play unlimited extra rounds.</p>
+      </div>
+      <ul class="tiles">
+<li class="game" data-flags="ds" data-search="sudoku four difficulties, notes, hints and a guaranteed single solution. daily solo">
+  <a href="https://718labs.github.io/sudoku/" target="_blank" rel="noopener">
+    <img class="icon" src="sudoku/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Sudoku</span>
+      <span class="desc">Four difficulties, notes, hints and a guaranteed single solution.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="ds" data-search="nonogram fill the grid from number clues to reveal a hidden picture. daily solo">
+  <a href="https://718labs.github.io/nonogram/" target="_blank" rel="noopener">
+    <img class="icon" src="nonogram/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Nonogram</span>
+      <span class="desc">Fill the grid from number clues to reveal a hidden picture.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="ds" data-search="minesweeper the classic minefield, plus a daily board. daily solo">
+  <a href="https://718labs.github.io/minesweeper/" target="_blank" rel="noopener">
+    <img class="icon" src="minesweeper/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Minesweeper</span>
+      <span class="desc">The classic minefield, plus a daily board.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="ds" data-search="lights out each press flips a light and its neighbors. turn them all off. daily solo">
+  <a href="https://718labs.github.io/lights-out/" target="_blank" rel="noopener">
+    <img class="icon" src="lights-out/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Lights Out</span>
+      <span class="desc">Each press flips a light and its neighbors. Turn them all off.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="ds" data-search="codebreaker crack a secret color code in as few guesses as you can. daily solo">
+  <a href="https://718labs.github.io/codebreaker/" target="_blank" rel="noopener">
+    <img class="icon" src="codebreaker/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Codebreaker</span>
+      <span class="desc">Crack a secret color code in as few guesses as you can.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="ds" data-search="word search a themed grid of hidden words. drag or tap to find them. daily solo">
+  <a href="https://718labs.github.io/word-search/" target="_blank" rel="noopener">
+    <img class="icon" src="word-search/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Word Search</span>
+      <span class="desc">A themed grid of hidden words. Drag or tap to find them.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="ds" data-search="anagram shuffle make as many words as you can from seven letters before time runs out. daily solo">
+  <a href="https://718labs.github.io/anagram-shuffle/" target="_blank" rel="noopener">
+    <img class="icon" src="anagram-shuffle/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Anagram Shuffle</span>
+      <span class="desc">Make as many words as you can from seven letters before time runs out.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="dsm" data-search="hangman a daily word, solo categories, or secret words for the family. daily solo 2+ players">
+  <a href="https://718labs.github.io/hangman/" target="_blank" rel="noopener">
+    <img class="icon" src="hangman/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Hangman</span>
+      <span class="desc">A daily word, solo categories, or secret words for the family.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li><li class="t-multi">2+ players</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="ds" data-search="mahjong solitaire match tile pairs across six layouts. every deal can be solved. daily solo">
+  <a href="https://718labs.github.io/mahjong-solitaire/" target="_blank" rel="noopener">
+    <img class="icon" src="mahjong-solitaire/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Mahjong Solitaire</span>
+      <span class="desc">Match tile pairs across six layouts. Every deal can be solved.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="ds" data-search="snake trail eat, grow and don’t cross your own trail. three speeds. daily solo">
+  <a href="https://718labs.github.io/snake-trail/" target="_blank" rel="noopener">
+    <img class="icon" src="snake-trail/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Snake Trail</span>
+      <span class="desc">Eat, grow and don’t cross your own trail. Three speeds.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="ds" data-search="tile merge slide and merge number tiles on a 4×4 board. daily solo">
+  <a href="https://718labs.github.io/tile-merge/" target="_blank" rel="noopener">
+    <img class="icon" src="tile-merge/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Tile Merge</span>
+      <span class="desc">Slide and merge number tiles on a 4×4 board.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li></ul>
+    </span>
+  </a>
+</li>
+      </ul>
+    </section>
+    <section class="group" id="together" aria-labelledby="together-h">
+      <div class="group-head">
+        <h3 id="together-h">Two players, one phone</h3>
+        <p>Pass the phone back and forth. No second device and no sign-in.</p>
+      </div>
+      <ul class="tiles">
+<li class="game" data-flags="m" data-search="chess full rules, legal-move hints, move history and undo. 2 players">
+  <a href="https://718labs.github.io/chess/" target="_blank" rel="noopener">
+    <img class="icon" src="chess/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Chess</span>
+      <span class="desc">Full rules, legal-move hints, move history and undo.</span>
+      <ul class="tags"><li class="t-multi">2 players</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="m" data-search="checkers standard forced captures, or a free mode for younger kids. 2 players">
+  <a href="https://718labs.github.io/checkers/" target="_blank" rel="noopener">
+    <img class="icon" src="checkers/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Checkers</span>
+      <span class="desc">Standard forced captures, or a free mode for younger kids.</span>
+      <ul class="tags"><li class="t-multi">2 players</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="m" data-search="go 9×9 or 13×13 boards with captures, ko and scoring. 2 players">
+  <a href="https://718labs.github.io/go/" target="_blank" rel="noopener">
+    <img class="icon" src="go/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Go</span>
+      <span class="desc">9×9 or 13×13 boards with captures, ko and scoring.</span>
+      <ul class="tags"><li class="t-multi">2 players</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="m" data-search="backgammon dice, hits, bearing off and pip counts. 2 players">
+  <a href="https://718labs.github.io/backgammon/" target="_blank" rel="noopener">
+    <img class="icon" src="backgammon/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Backgammon</span>
+      <span class="desc">Dice, hits, bearing off and pip counts.</span>
+      <ul class="tags"><li class="t-multi">2 players</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="m" data-search="reversi flip your opponent’s discs on an 8×8 board. 2 players">
+  <a href="https://718labs.github.io/reversi/" target="_blank" rel="noopener">
+    <img class="icon" src="reversi/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Reversi</span>
+      <span class="desc">Flip your opponent’s discs on an 8×8 board.</span>
+      <ul class="tags"><li class="t-multi">2 players</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="m" data-search="mancala sow stones, chain extra turns and capture piles. 2 players">
+  <a href="https://718labs.github.io/mancala/" target="_blank" rel="noopener">
+    <img class="icon" src="mancala/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Mancala</span>
+      <span class="desc">Sow stones, chain extra turns and capture piles.</span>
+      <ul class="tags"><li class="t-multi">2 players</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="m" data-search="gomoku get five in a row on a 15×15 board. 2 players">
+  <a href="https://718labs.github.io/gomoku/" target="_blank" rel="noopener">
+    <img class="icon" src="gomoku/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Gomoku</span>
+      <span class="desc">Get five in a row on a 15×15 board.</span>
+      <ul class="tags"><li class="t-multi">2 players</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="m" data-search="four in a row drop discs and line up four in any direction. 2 players">
+  <a href="https://718labs.github.io/four-in-a-row/" target="_blank" rel="noopener">
+    <img class="icon" src="four-in-a-row/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Four in a Row</span>
+      <span class="desc">Drop discs and line up four in any direction.</span>
+      <ul class="tags"><li class="t-multi">2 players</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="m" data-search="dots and boxes draw lines, claim boxes, chain extra turns. 2 players">
+  <a href="https://718labs.github.io/dots-and-boxes/" target="_blank" rel="noopener">
+    <img class="icon" src="dots-and-boxes/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Dots and Boxes</span>
+      <span class="desc">Draw lines, claim boxes, chain extra turns.</span>
+      <ul class="tags"><li class="t-multi">2 players</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="m" data-search="dominoes double-six with hidden hands for 2 or 4 players. 2 or 4 players">
+  <a href="https://718labs.github.io/dominoes/" target="_blank" rel="noopener">
+    <img class="icon" src="dominoes/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Dominoes</span>
+      <span class="desc">Double-six with hidden hands for 2 or 4 players.</span>
+      <ul class="tags"><li class="t-multi">2 or 4 players</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="m" data-search="chinese checkers race your pegs across the star with jump chains. 2–6 players">
+  <a href="https://718labs.github.io/chinese-checkers/" target="_blank" rel="noopener">
+    <img class="icon" src="chinese-checkers/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Chinese Checkers</span>
+      <span class="desc">Race your pegs across the star with jump chains.</span>
+      <ul class="tags"><li class="t-multi">2–6 players</li></ul>
+    </span>
+  </a>
+</li>
+      </ul>
+    </section>
+    <section class="group" id="anytime" aria-labelledby="anytime-h">
+      <div class="group-head">
+        <h3 id="anytime-h">Play anytime</h3>
+        <p>Quick games for a spare minute or a long wait.</p>
+      </div>
+      <ul class="tiles">
+<li class="game" data-flags="s" data-search="solitaire klondike and other classic card solitaires. solo">
+  <a href="https://718labs.github.io/solitaire/" target="_blank" rel="noopener">
+    <img class="icon" src="solitaire/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Solitaire</span>
+      <span class="desc">Klondike and other classic card solitaires.</span>
+      <ul class="tags"><li class="t-solo">Solo</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="sm" data-search="five dice roll for the best combinations. also keeps score for real dice. solo 2–6 players">
+  <a href="https://718labs.github.io/five-dice/" target="_blank" rel="noopener">
+    <img class="icon" src="five-dice/public/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Five Dice</span>
+      <span class="desc">Roll for the best combinations. Also keeps score for real dice.</span>
+      <ul class="tags"><li class="t-solo">Solo</li><li class="t-multi">2–6 players</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="sm" data-search="five letters guess the five-letter word from color clues. solo 2–6 players">
+  <a href="https://718labs.github.io/five-letters/" target="_blank" rel="noopener">
+    <img class="icon" src="five-letters/public/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Five Letters</span>
+      <span class="desc">Guess the five-letter word from color clues.</span>
+      <ul class="tags"><li class="t-solo">Solo</li><li class="t-multi">2–6 players</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="ds" data-search="sliding puzzle numbered or picture tiles in three sizes. daily solo">
+  <a href="https://718labs.github.io/sliding-puzzle/" target="_blank" rel="noopener">
+    <img class="icon" src="sliding-puzzle/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Sliding Puzzle</span>
+      <span class="desc">Numbered or picture tiles in three sizes.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li></ul>
+    </span>
+  </a>
+</li><li class="game" data-flags="dsm" data-search="memory match flip cards and find pairs. good for kids. daily solo 2 players">
+  <a href="https://718labs.github.io/memory-match/" target="_blank" rel="noopener">
+    <img class="icon" src="memory-match/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+    <span class="body">
+      <span class="name">Memory Match</span>
+      <span class="desc">Flip cards and find pairs. Good for kids.</span>
+      <ul class="tags"><li class="t-daily">Daily</li><li class="t-solo">Solo</li><li class="t-multi">2 players</li></ul>
+    </span>
+  </a>
+</li>
+      </ul>
+    </section>
 
-    <div class="grid">
-      <a class="card accent-teal reveal" href="scansmith/">
-        <div class="card-top">
-          <span class="glyph glyph-code" aria-hidden="true"></span>
-          <h3>Scansmith</h3>
-        </div>
-        <p>Every code, generated in your browser. Nothing uploaded. QR codes, barcodes,
-          Data Matrix, PDF417 and more, with templates for Wi-Fi and contact cards,
-          bulk generation, and printable label sheets.</p>
-        <ul class="tags">
-          <li>13 code formats</li><li>Wi-Fi &amp; vCard</li><li>Bulk + labels</li><li>Nothing uploaded</li>
-        </ul>
-        <span class="go">Make a code <span aria-hidden="true">→</span></span>
-      </a>
-    </div>
-  </section>
-
-
-  <section aria-labelledby="games-heading">
-    <div class="section-head reveal">
-      <h2 id="games-heading">Games</h2>
-      <p>Small games for one player or a phone passed around the table.
-        No accounts; high scores stay on your device.</p>
-    </div>
-
-    <div class="grid">
-      <a class="card accent-green reveal" href="five-dice/">
-        <div class="card-top">
-          <span class="glyph glyph-dice" aria-hidden="true"></span>
-          <h3>Five Dice</h3>
-        </div>
-        <p>Digital Dice in the app, a Real Dice Scorekeeper for table games,
-          and Printable Score Sheets in standard, large print, and multiplayer.</p>
-        <ul class="tags">
-          <li>Digital Dice</li><li>Real Dice Scorekeeper</li><li>1–6 players</li><li>Printable Score Sheets</li>
-        </ul>
-        <span class="go">Play Five Dice <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-amber reveal" href="five-letters/">
-        <div class="card-top">
-          <span class="glyph glyph-letters" aria-hidden="true"></span>
-          <h3>Five Letters</h3>
-        </div>
-        <p>Six guesses to find a five-letter word, with letter-by-letter feedback
-          after every guess. Play solo or pass and play with two to six players.</p>
-        <ul class="tags">
-          <li>Solo</li><li>2–6 players</li><li>450+ words</li><li>Top 10 scores</li>
-        </ul>
-        <span class="go">Play Five Letters <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-teal reveal" href="solitaire/">
-        <div class="card-top">
-          <span class="glyph glyph-cards" aria-hidden="true"></span>
-          <h3>Solitaire</h3>
-        </div>
-        <p>Klondike, FreeCell, and Spider in one suite — drag or tap to move,
-          hints, undo, stats, and three felt themes.</p>
-        <ul class="tags">
-          <li>Klondike</li><li>FreeCell</li><li>Spider</li><li>1 player</li>
-        </ul>
-        <span class="go">Play Solitaire <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-blue reveal" href="sudoku/">
-        <div class="card-top">
-          <span class="glyph glyph-sudoku" aria-hidden="true"></span>
-          <h3>Sudoku</h3>
-        </div>
-        <p>Daily puzzle plus Easy to Expert — notes, hints, undo, streaks,
-          and stats, all in your browser.</p>
-        <ul class="tags">
-          <li>Daily</li><li>4 difficulties</li><li>1 player</li>
-        </ul>
-        <span class="go">Play Sudoku <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-red reveal" href="minesweeper/">
-        <div class="card-top">
-          <span class="glyph glyph-mine" aria-hidden="true"></span>
-          <h3>Minefield</h3>
-        </div>
-        <p>Daily board plus Beginner to Expert — first-click-safe openings,
-          flags, chording, best times, and streaks.</p>
-        <ul class="tags">
-          <li>Daily</li><li>3 difficulties</li><li>1 player</li>
-        </ul>
-        <span class="go">Play Minefield <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-orange reveal" href="codebreaker/">
-        <div class="card-top">
-          <span class="glyph glyph-pegs" aria-hidden="true"></span>
-          <h3>Codebreaker</h3>
-        </div>
-        <p>Crack the secret color code — daily puzzle, three difficulties,
-          and a live possibility counter.</p>
-        <ul class="tags">
-          <li>Daily</li><li>Deduction</li><li>1 player</li>
-        </ul>
-        <span class="go">Play Codebreaker <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-gold reveal" href="mahjong-solitaire/">
-        <div class="card-top">
-          <span class="glyph glyph-mahjong" aria-hidden="true"></span>
-          <h3>Mahjong Solitaire</h3>
-        </div>
-        <p>Daily layout plus five classic boards — every deal solvable,
-          with hints, undo, shuffle, and streaks.</p>
-        <ul class="tags">
-          <li>Daily</li><li>5 layouts</li><li>1 player</li>
-        </ul>
-        <span class="go">Play Mahjong Solitaire <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-green reveal" href="reversi/">
-        <div class="card-top">
-          <span class="glyph glyph-reversi" aria-hidden="true"></span>
-          <h3>Reversi</h3>
-        </div>
-        <p>Two-player disc flipping — pass-and-play, legal-move hints,
-          undo, and win stats.</p>
-        <ul class="tags">
-          <li>2 players</li><li>Pass-and-play</li><li>Board game</li>
-        </ul>
-        <span class="go">Play Reversi <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-red reveal" href="checkers/">
-        <div class="card-top">
-          <span class="glyph glyph-checkers" aria-hidden="true"></span>
-          <h3>Checkers</h3>
-        </div>
-        <p>Two-player checkers — forced captures or kids mode, multi-jumps, kings, undo, and win stats.</p>
-        <ul class="tags">
-          <li>2 players</li><li>Pass-and-play</li><li>Board game</li>
-        </ul>
-        <span class="go">Play Checkers <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-amber reveal" href="chinese-checkers/">
-        <div class="card-top">
-          <span class="glyph glyph-star" aria-hidden="true"></span>
-          <h3>Chinese Checkers</h3>
-        </div>
-        <p>Race across the star — 2–6 players pass-and-play, jump chains, undo, and offline install.</p>
-        <ul class="tags">
-          <li>2–6 players</li><li>Pass-and-play</li><li>Family</li>
-        </ul>
-        <span class="go">Play Chinese Checkers <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-teal reveal" href="memory-match/">
-        <div class="card-top">
-          <span class="glyph glyph-memory" aria-hidden="true"></span>
-          <h3>Memory Match</h3>
-        </div>
-        <p>Flip-card pairs for the whole family — daily deck, solo stars, and two-player pass-and-play.</p>
-        <ul class="tags">
-          <li>Daily</li><li>1–2 players</li><li>Family</li>
-        </ul>
-        <span class="go">Play Memory Match <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-orange reveal" href="hangman/">
-        <div class="card-top">
-          <span class="glyph glyph-hangman" aria-hidden="true"></span>
-          <h3>Hangman</h3>
-        </div>
-        <p>Daily word, solo categories, and pass-and-play secret words — family-friendly, offline, with streaks.</p>
-        <ul class="tags">
-          <li>Daily</li><li>1–2 players</li><li>Word game</li>
-        </ul>
-        <span class="go">Play Hangman <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-green reveal" href="dots-and-boxes/">
-        <div class="card-top">
-          <span class="glyph glyph-dots" aria-hidden="true"></span>
-          <h3>Dots and Boxes</h3>
-        </div>
-        <p>Claim boxes and chain extra turns — two-player pass-and-play, three grid sizes, undo, and offline install.</p>
-        <ul class="tags">
-          <li>2 players</li><li>Pass-and-play</li><li>Family</li>
-        </ul>
-        <span class="go">Play Dots and Boxes <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-gold reveal" href="mancala/">
-        <div class="card-top">
-          <span class="glyph glyph-mancala" aria-hidden="true"></span>
-          <h3>Mancala</h3>
-        </div>
-        <p>Two-player stone sowing — extra turns, captures, undo, and win stats, offline install included.</p>
-        <ul class="tags">
-          <li>2 players</li><li>Pass-and-play</li><li>Family</li>
-        </ul>
-        <span class="go">Play Mancala <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-blue reveal" href="gomoku/">
-        <div class="card-top">
-          <span class="glyph glyph-gomoku" aria-hidden="true"></span>
-          <h3>Gomoku</h3>
-        </div>
-        <p>Five in a row on a 15×15 board — two-player pass-and-play, undo, move history, and offline install.</p>
-        <ul class="tags">
-          <li>2 players</li><li>Pass-and-play</li><li>Board game</li>
-        </ul>
-        <span class="go">Play Gomoku <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-red reveal" href="four-in-a-row/">
-        <div class="card-top">
-          <span class="glyph glyph-four" aria-hidden="true"></span>
-          <h3>Four in a Row</h3>
-        </div>
-        <p>Drop discs, block the three, line up four — two-player pass-and-play with undo and win stats.</p>
-        <ul class="tags">
-          <li>2 players</li><li>Pass-and-play</li><li>Board game</li>
-        </ul>
-        <span class="go">Play Four in a Row <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-gold reveal" href="lights-out/">
-        <div class="card-top">
-          <span class="glyph glyph-lights" aria-hidden="true"></span>
-          <h3>Lights Out</h3>
-        </div>
-        <p>Turn every light off — daily puzzle with streaks, four difficulties, par scoring, hints, and offline install.</p>
-        <ul class="tags">
-          <li>Daily</li><li>Solo</li><li>Puzzle</li>
-        </ul>
-        <span class="go">Play Lights Out <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-blue reveal" href="sliding-puzzle/">
-        <div class="card-top">
-          <span class="glyph glyph-sliding" aria-hidden="true"></span>
-          <h3>Sliding Puzzle</h3>
-        </div>
-        <p>Slide tiles into order — numbers or picture, three sizes, daily scramble, and offline install.</p>
-        <ul class="tags">
-          <li>Daily</li><li>Solo</li><li>Puzzle</li>
-        </ul>
-        <span class="go">Play Sliding Puzzle <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-green reveal" href="word-search/">
-        <div class="card-top">
-          <span class="glyph glyph-wordsearch" aria-hidden="true"></span>
-          <h3>Word Search</h3>
-        </div>
-        <p>Daily themed word search — drag to find hidden words in 8 directions, with streaks and offline install.</p>
-        <ul class="tags">
-          <li>Daily</li><li>Solo</li><li>Word game</li>
-        </ul>
-        <span class="go">Play Word Search <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-amber reveal" href="anagram-shuffle/">
-        <div class="card-top">
-          <span class="glyph glyph-anagram" aria-hidden="true"></span>
-          <h3>Anagram Shuffle</h3>
-        </div>
-        <p>Seven letters, ninety seconds — daily anagram rounds, pangram bonuses, and streaks, offline install included.</p>
-        <ul class="tags">
-          <li>Daily</li><li>Word game</li><li>Solo</li>
-        </ul>
-        <span class="go">Play Anagram Shuffle <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-teal reveal" href="dominoes/">
-        <div class="card-top">
-          <span class="glyph glyph-domino" aria-hidden="true"></span>
-          <h3>Dominoes</h3>
-        </div>
-        <p>Double-six dominoes for 2 or 4 players — hidden hands, draw and block rules, match to 100, offline install.</p>
-        <ul class="tags">
-          <li>2–4 players</li><li>Pass-and-play</li><li>Family</li>
-        </ul>
-        <span class="go">Play Dominoes <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-orange reveal" href="backgammon/">
-        <div class="card-top">
-          <span class="glyph glyph-backgammon" aria-hidden="true"></span>
-          <h3>Backgammon</h3>
-        </div>
-        <p>Two-player backgammon — hits, bar entry, bearing off, pip counts, and undo, offline install included.</p>
-        <ul class="tags">
-          <li>2 players</li><li>Pass-and-play</li><li>Board game</li>
-        </ul>
-        <span class="go">Play Backgammon <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-gold reveal" href="go/">
-        <div class="card-top">
-          <span class="glyph glyph-go" aria-hidden="true"></span>
-          <h3>Go</h3>
-        </div>
-        <p>The ancient territory game at family size — 9×9 or 13×13 pass-and-play, captures, ko, and friendly scoring, offline install included.</p>
-        <ul class="tags">
-          <li>2 players</li><li>Pass-and-play</li><li>Board game</li>
-        </ul>
-        <span class="go">Play Go <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-teal reveal" href="tile-merge/">
-        <div class="card-top">
-          <span class="glyph glyph-merge" aria-hidden="true"></span>
-          <h3>Tile Merge</h3>
-        </div>
-        <p>Slide and merge number tiles — daily board with streaks, undo, and offline install.</p>
-        <ul class="tags">
-          <li>Daily</li><li>Solo</li><li>Puzzle</li>
-        </ul>
-        <span class="go">Play Tile Merge <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-green reveal" href="snake-trail/">
-        <div class="card-top">
-          <span class="glyph glyph-snake" aria-hidden="true"></span>
-          <h3>Snake Trail</h3>
-        </div>
-        <p>Eat, grow, and don't cross your trail — swipe steering, speed levels, and a daily stone field with streaks.</p>
-        <ul class="tags">
-          <li>Daily</li><li>Solo</li><li>Arcade</li>
-        </ul>
-        <span class="go">Play Snake Trail <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-blue reveal" href="nonogram/">
-        <div class="card-top">
-          <span class="glyph glyph-nonogram" aria-hidden="true"></span>
-          <h3>Nonogram</h3>
-        </div>
-        <p>Reveal the hidden picture — daily puzzle, three grid sizes, drag painting, and streaks, offline install included.</p>
-        <ul class="tags">
-          <li>Daily</li><li>1 player</li><li>Logic</li>
-        </ul>
-        <span class="go">Play Nonogram <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-amber reveal" href="chess/">
-        <div class="card-top">
-          <span class="glyph glyph-chess" aria-hidden="true"></span>
-          <h3>Chess</h3>
-        </div>
-        <p>The full game, two players one board — castling, en passant, promotion, move history, and undo, offline install included.</p>
-        <ul class="tags">
-          <li>2 players</li><li>Pass-and-play</li><li>Board game</li>
-        </ul>
-        <span class="go">Play Chess <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-green reveal" href="pocket-kingdom/">
-        <div class="card-top">
-          <span class="glyph glyph-kingdom" aria-hidden="true"></span>
-          <h3>Pocket Kingdom</h3>
-        </div>
-        <p>Draft tiles, build a tiny kingdom — every neighbor scores.</p>
-        <ul class="tags">
-          <li>Daily</li><li>1–4 players</li><li>Original</li>
-        </ul>
-        <span class="go">Play Pocket Kingdom <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-teal reveal" href="signal-hunt/">
-        <div class="card-top">
-          <span class="glyph glyph-signal" aria-hidden="true"></span>
-          <h3>Signal Hunt</h3>
-        </div>
-        <p>Probe the grid, read the signal, find the hidden source in six tries.</p>
-        <ul class="tags">
-          <li>Daily</li><li>1 player</li><li>Original</li>
-        </ul>
-        <span class="go">Play Signal Hunt <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-blue reveal" href="orbit-drop/">
-        <div class="card-top">
-          <span class="glyph glyph-orbit" aria-hidden="true"></span>
-          <h3>Orbit Drop</h3>
-        </div>
-        <p>Drop satellites, ride gravity, chain near-misses in sixty-second runs.</p>
-        <ul class="tags">
-          <li>Arcade</li><li>1 player</li><li>Original</li>
-        </ul>
-        <span class="go">Play Orbit Drop <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-amber reveal" href="bento-box/">
-        <div class="card-top">
-          <span class="glyph glyph-bento" aria-hidden="true"></span>
-          <h3>Bento Box</h3>
-        </div>
-        <p>Draft food tiles, pack the box — salmon loves rice, fruit keeps its distance.</p>
-        <ul class="tags">
-          <li>Daily</li><li>1–4 players</li><li>Original</li>
-        </ul>
-        <span class="go">Play Bento Box <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-blue reveal" href="ninth-bell/">
-        <div class="card-top">
-          <span class="glyph glyph-bell" aria-hidden="true"></span>
-          <h3>The Ninth Bell</h3>
-        </div>
-        <p>Steal nine treasures from a tidal island castle before dawn — a full thief text adventure.</p>
-        <ul class="tags">
-          <li>Adventure</li><li>1 player</li><li>Original</li>
-        </ul>
-        <span class="go">Play The Ninth Bell <span aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="card accent-blue reveal" href="worldfall/">
-        <div class="card-top">
-          <span class="glyph glyph-worldfall" aria-hidden="true"></span>
-          <h3>Worldfall</h3>
-        </div>
-        <p>Conquer the map — dice battles, continent bonuses, two maps for 2–6 players.</p>
-        <ul class="tags">
-          <li>Strategy</li><li>2–6 players</li><li>Original</li>
-        </ul>
-        <span class="go">Play Worldfall <span aria-hidden="true">→</span></span>
-      </a>
+      <div class="empty" id="empty" hidden>
+        <p>No games match that.</p>
+        <button type="button" class="btn btn-quiet" id="clear">Show all games</button>
+      </div>
     </div>
   </section>
 
+  <section class="install" id="install" aria-labelledby="install-h">
+    <div class="wrap install-in">
+      <div class="section-head">
+        <h2 id="install-h">Put a game on your home screen</h2>
+        <p>Each game installs as its own app, with its own icon. After that it opens full screen and plays without internet.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Your device">
+        <button type="button" role="tab" id="tab-ios" aria-controls="panel-ios" aria-selected="true">iPhone</button>
+        <button type="button" role="tab" id="tab-android" aria-controls="panel-android" aria-selected="false" tabindex="-1">Android</button>
+        <button type="button" role="tab" id="tab-desktop" aria-controls="panel-desktop" aria-selected="false" tabindex="-1">Computer</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-ios" aria-labelledby="tab-ios">
+        <ol class="steps">
+          <li><strong>Open the game in Safari.</strong> Tap any game above.</li>
+          <li><strong>Tap the Share button.</strong> It’s the square with an arrow pointing up. On newer iPhones, tap <span class="kbd">•••</span> first, then Share.</li>
+          <li><strong>Tap “Add to Home Screen.”</strong> Scroll down the list if you don’t see it.</li>
+          <li><strong>Tap Add.</strong> The game’s icon appears on your home screen.</li>
+        </ol>
+        <p class="note">On iPhone, progress from the browser doesn’t carry over to the installed app. If you want to keep a streak, install the game first.</p>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-android" aria-labelledby="tab-android" hidden>
+        <ol class="steps">
+          <li><strong>Open the game in Chrome.</strong> Tap any game above.</li>
+          <li><strong>Tap the menu.</strong> It’s the three dots <span class="kbd">⋮</span> in the top corner.</li>
+          <li><strong>Tap “Install app” or “Add to home screen.”</strong></li>
+          <li><strong>Tap Install.</strong> The game shows up with your other apps.</li>
+        </ol>
+        <p class="note">Some Android phones show an install banner on their own. Tapping it does the same thing.</p>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-desktop" aria-labelledby="tab-desktop" hidden>
+        <ol class="steps">
+          <li><strong>Chrome or Edge:</strong> open a game and click the install icon at the right end of the address bar.</li>
+          <li><strong>Safari on a Mac:</strong> open a game, then choose File, then Add to Dock.</li>
+          <li><strong>Firefox:</strong> no install option, but every game still plays in a normal tab.</li>
+        </ol>
+      </div>
+
+      <p class="privacy">Scores, streaks and saves stay on your device. Nothing is sent anywhere. Removing an installed game also removes its saved progress.</p>
+    </div>
+  </section>
+
+  <section class="more" aria-label="More from the lab">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>More from the lab</h2>
+        <p>Things that aren’t games. Each one is its own small site.</p>
+      </div>
+      <div class="more-grid">
+        <section id="learn" aria-labelledby="learn-h">
+          <h3 id="learn-h">Learn</h3>
+          <p class="more-blurb">Interview prep that teaches by stepping through each problem, plus a Japanese reading course.</p>
+          <ul class="rows"><li><a href="https://718labs.github.io/dp-grid/" target="_blank" rel="noopener"><span class="mono" aria-hidden="true">DP</span><span class="body"><span class="name">DP Grid</span><span class="desc">Twelve dynamic-programming problems filled in one cell at a time, each cell explaining its own math.</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://718labs.github.io/algo-grid/" target="_blank" rel="noopener"><span class="mono" aria-hidden="true">AG</span><span class="body"><span class="name">Algo Grid</span><span class="desc">Fifty-six stepped modules on trees, graphs, heaps, hashing, strings and sorting.</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://718labs.github.io/design-grid/" target="_blank" rel="noopener"><span class="mono" aria-hidden="true">SD</span><span class="body"><span class="name">Design Grid</span><span class="desc">Twelve system-design simulators: LRU cache, consistent hashing, rate limiters, load balancers.</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://718labs.github.io/behavioral-grid/" target="_blank" rel="noopener"><span class="mono" aria-hidden="true">BQ</span><span class="body"><span class="name">Behavioral Grid</span><span class="desc">Build STAR stories, find coverage gaps and practice timed answers with follow-ups.</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://718labs.github.io/regex-grid/" target="_blank" rel="noopener"><span class="mono" aria-hidden="true">.*</span><span class="body"><span class="name">Regex Grid</span><span class="desc">A regex tester that explains your pattern in plain English and animates backtracking.</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://718labs.github.io/kana-grid/" target="_blank" rel="noopener"><span class="mono" aria-hidden="true">かな</span><span class="body"><span class="name">Kana Grid</span><span class="desc">Learn to read Japanese: hiragana, katakana and all 2,136 jōyō kanji with spaced repetition.</span></span><span class="arrow" aria-hidden="true">→</span></a></li></ul>
+        </section>
+        <div class="more-side">
+        <section id="read" aria-labelledby="read-h">
+          <h3 id="read-h">Read</h3>
+          <p class="more-blurb">A baseball blog and a long-form data story.</p>
+          <ul class="rows"><li><a href="https://718labs.github.io/willets-point-digest/" target="_blank" rel="noopener"><span class="mono" aria-hidden="true">WP</span><span class="body"><span class="name">Willets Point Digest</span><span class="desc">A Mets blog with news, roster math and analysis.</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://718labs.github.io/legislated-majority/" target="_blank" rel="noopener"><span class="mono" aria-hidden="true">LM</span><span class="body"><span class="name">The Legislated Majority</span><span class="desc">A data story on how US immigration and naturalization law shaped the country, from 1790 to projections for 2065.</span></span><span class="arrow" aria-hidden="true">→</span></a></li></ul>
+        </section>
+        <section id="tools" aria-labelledby="tools-h">
+          <h3 id="tools-h">Tools</h3>
+          <p class="more-blurb">Small utilities that run in your browser.</p>
+          <ul class="rows"><li><a href="https://718labs.github.io/draw-night/" target="_blank" rel="noopener"><span class="mono" aria-hidden="true">DN</span><span class="body"><span class="name">Draw Night</span><span class="desc">Powerball and Mega Millions picks, results, jackpots and history, updated automatically.</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://718labs.github.io/scansmith/" target="_blank" rel="noopener"><span class="mono" aria-hidden="true">QR</span><span class="body"><span class="name">ScanSmith</span><span class="desc">Make QR codes and barcodes in your browser. Nothing is uploaded.</span></span><span class="arrow" aria-hidden="true">→</span></a></li></ul>
+        </section>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p><span class="mark small" aria-hidden="true"><span>7</span><span>1</span><span>8</span></span>
-      Built with care. No tracking, no accounts, no ads.</p>
-    <p class="fine">© 718labs</p>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <span class="mark small" aria-hidden="true"><span>7</span><span>1</span><span>8</span></span>
+    <p>Everything here runs in your browser. No ads, no accounts, no tracking. This is a lab, so new things show up often.</p>
   </div>
 </footer>
 
-<script src="app.js?v=20261224-nb01"></script>
-</body>
+<script src="app.js?v=20261229-r1" defer></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
 </html>
